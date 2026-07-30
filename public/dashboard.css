@@ -255,14 +255,14 @@ main {
   font-size: 0.82rem;
 }
 
-.energy-total {
+.metric-total {
   text-align: center;
   padding-bottom: 18px;
   margin-bottom: 14px;
   border-bottom: 1px solid var(--color-border);
 }
 
-.energy-breakdown {
+.metric-breakdown {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -271,34 +271,63 @@ main {
   gap: 12px;
 }
 
-.energy-breakdown li {
+.metric-breakdown li {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 0.9rem;
 }
 
-.energy-breakdown .swatch {
+.metric-breakdown .swatch {
   width: 10px;
   height: 10px;
   border-radius: 3px;
   flex-shrink: 0;
 }
 
-.energy-breakdown .name {
+.metric-breakdown .name {
   flex: 1;
   font-weight: 600;
   text-transform: capitalize;
 }
 
-.energy-breakdown .value {
+.metric-breakdown .value {
   font-weight: 700;
 }
 
-.energy-breakdown .sub {
+.metric-breakdown .sub {
   font-size: 0.72rem;
   color: var(--color-text-muted);
   font-weight: 500;
+}
+
+.comparison-hero {
+  text-align: center;
+  padding-bottom: 18px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.comparison-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.comparison-figure {
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--color-primary-dark);
+  line-height: 1.25;
+}
+
+.comparison-figure span {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: none;
+  margin-top: 2px;
 }
 
 .data-note {

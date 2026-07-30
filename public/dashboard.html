@@ -60,14 +60,35 @@
     <section class="card panel">
       <div class="panel-header">
         <h2>Total CO<sub>2</sub> Emissions</h2>
-        <span class="panel-unit muted">kg CO<sub>2</sub>eq</span>
+        <div class="tab-toggle" id="co2Tabs">
+          <button data-tab="numbers" class="active">Numbers</button>
+          <button data-tab="chart">Chart</button>
+          <button data-tab="comparison">Comparison</button>
+        </div>
       </div>
-      <div class="panel-body split">
+
+      <div class="panel-body" id="co2Numbers">
+        <div class="metric-total">
+          <div class="stat-number" id="co2Total">&mdash;</div>
+          <div class="stat-label">Total kg CO&#8322;eq</div>
+        </div>
+        <ul class="metric-breakdown" id="co2BreakdownList"></ul>
+      </div>
+
+      <div class="panel-body split hidden" id="co2Chart">
         <div class="pie-wrap">
           <div class="pie-chart" id="co2Pie"></div>
           <div class="pie-center" id="co2Center"></div>
         </div>
         <ul class="legend" id="co2Legend"></ul>
+      </div>
+
+      <div class="panel-body hidden" id="co2Comparison">
+        <div class="comparison-hero">
+          <div class="comparison-icon" id="co2ComparisonIcon">&#128663;</div>
+          <div class="comparison-figure" id="co2ComparisonFigure">&mdash;</div>
+        </div>
+        <ul class="metric-breakdown" id="co2ComparisonList"></ul>
       </div>
     </section>
 
@@ -77,15 +98,16 @@
         <div class="tab-toggle" id="energyTabs">
           <button data-tab="numbers" class="active">Numbers</button>
           <button data-tab="chart">Chart</button>
+          <button data-tab="comparison">Comparison</button>
         </div>
       </div>
 
       <div class="panel-body" id="energyNumbers">
-        <div class="energy-total">
+        <div class="metric-total">
           <div class="stat-number" id="energyTotal">&mdash;</div>
           <div class="stat-label">Total kWh</div>
         </div>
-        <ul class="energy-breakdown" id="energyBreakdownList"></ul>
+        <ul class="metric-breakdown" id="energyBreakdownList"></ul>
       </div>
 
       <div class="panel-body split hidden" id="energyChart">
@@ -94,6 +116,84 @@
           <div class="pie-center" id="energyCenter"></div>
         </div>
         <ul class="legend" id="energyLegend"></ul>
+      </div>
+
+      <div class="panel-body hidden" id="energyComparison">
+        <div class="comparison-hero">
+          <div class="comparison-icon" id="energyComparisonIcon">&#128241;</div>
+          <div class="comparison-figure" id="energyComparisonFigure">&mdash;</div>
+        </div>
+        <ul class="metric-breakdown" id="energyComparisonList"></ul>
+      </div>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-header">
+        <h2>Estimated Water Use</h2>
+        <div class="tab-toggle" id="waterTabs">
+          <button data-tab="numbers" class="active">Numbers</button>
+          <button data-tab="chart">Chart</button>
+          <button data-tab="comparison">Comparison</button>
+        </div>
+      </div>
+
+      <div class="panel-body" id="waterNumbers">
+        <div class="metric-total">
+          <div class="stat-number" id="waterTotal">&mdash;</div>
+          <div class="stat-label">Total Liters</div>
+        </div>
+        <ul class="metric-breakdown" id="waterBreakdownList"></ul>
+      </div>
+
+      <div class="panel-body split hidden" id="waterChart">
+        <div class="pie-wrap">
+          <div class="pie-chart" id="waterPie"></div>
+          <div class="pie-center" id="waterCenter"></div>
+        </div>
+        <ul class="legend" id="waterLegend"></ul>
+      </div>
+
+      <div class="panel-body hidden" id="waterComparison">
+        <div class="comparison-hero">
+          <div class="comparison-icon" id="waterComparisonIcon">&#129371;</div>
+          <div class="comparison-figure" id="waterComparisonFigure">&mdash;</div>
+        </div>
+        <ul class="metric-breakdown" id="waterComparisonList"></ul>
+      </div>
+    </section>
+
+    <section class="card panel">
+      <div class="panel-header">
+        <h2>Metals &amp; Minerals Depleted</h2>
+        <div class="tab-toggle" id="metalsTabs">
+          <button data-tab="numbers" class="active">Numbers</button>
+          <button data-tab="chart">Chart</button>
+          <button data-tab="comparison">Comparison</button>
+        </div>
+      </div>
+
+      <div class="panel-body" id="metalsNumbers">
+        <div class="metric-total">
+          <div class="stat-number" id="metalsTotal">&mdash;</div>
+          <div class="stat-label">Total kg Sb eq</div>
+        </div>
+        <ul class="metric-breakdown" id="metalsBreakdownList"></ul>
+      </div>
+
+      <div class="panel-body split hidden" id="metalsChart">
+        <div class="pie-wrap">
+          <div class="pie-chart" id="metalsPie"></div>
+          <div class="pie-center" id="metalsCenter"></div>
+        </div>
+        <ul class="legend" id="metalsLegend"></ul>
+      </div>
+
+      <div class="panel-body hidden" id="metalsComparison">
+        <div class="comparison-hero">
+          <div class="comparison-icon" id="metalsComparisonIcon">&#9935;&#65039;</div>
+          <div class="comparison-figure" id="metalsComparisonFigure">&mdash;</div>
+        </div>
+        <ul class="metric-breakdown" id="metalsComparisonList"></ul>
       </div>
     </section>
 

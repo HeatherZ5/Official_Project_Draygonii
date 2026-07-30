@@ -7,8 +7,9 @@
  *   { provider, model_name, output_token_count, electricity_mix_zone? }
  *
  * The API returns min/max ranges for several metrics; we use the midpoint
- * of "energy" (kWh) and "gwp" (kgCO2eq, Global Warming Potential) as our
- * point estimates.
+ * of "energy" (kWh), "gwp" (kgCO2eq, Global Warming Potential),
+ * "wcf" (L, Water Consumption Footprint), and "adpe" (kgSbeq, Abiotic
+ * Depletion Potential of elements/metals) as our point estimates.
  *
  * If the API can't be reached (offline, blocked network, unrecognized
  * model, etc.) we fall back to a rough local formula so the dashboard
@@ -35,11 +36,21 @@ const FALLBACK_KWH_PER_1000_OUTPUT_TOKENS = 0.004;
 // (order of magnitude consistent with IEA world-average electricity
 // emission factors).
 const FALLBACK_GRID_INTENSITY_KG_PER_KWH = 0.48;
+// Data center water usage effectiveness, approx. liters of water
+// consumed per kWh of IT energy (order of magnitude consistent with
+// published hyperscaler WUE figures).
+const FALLBACK_WATER_L_PER_KWH = 1.8;
+// Abiotic resource depletion (metals/minerals) per kWh of inference,
+// approx. kgSbeq per kWh, derived from the order of magnitude seen in
+// live EcoLogits usage-phase estimates.
+const FALLBACK_ADPE_KG_PER_KWH = 1e-7;
 
 function fallbackEstimate(outputTokens) {
   const energyKwh = (outputTokens / 1000) * FALLBACK_KWH_PER_1000_OUTPUT_TOKENS;
   const co2Kg = energyKwh * FALLBACK_GRID_INTENSITY_KG_PER_KWH;
-  return { energyKwh, co2Kg, source: 'fallback' };
+  const waterL = energyKwh * FALLBACK_WATER_L_PER_KWH;
+  const adpeKg = energyKwh * FALLBACK_ADPE_KG_PER_KWH;
+  return { energyKwh, co2Kg, waterL, adpeKg, source: 'fallback' };
 }
 
 // Cache API results per (provider, model, tokenBucket) so we don't hammer
@@ -79,13 +90,18 @@ async function callEcologitsApi(provider, model, outputTokens) {
   }
 
   const data = await response.json();
-  const energy = data.impacts && data.impacts.energy && data.impacts.energy.value;
-  const gwp = data.impacts && data.impacts.gwp && data.impacts.gwp.value;
+  const impacts = data.impacts || {};
+  const energy = impacts.energy && impacts.energy.value;
+  const gwp = impacts.gwp && impacts.gwp.value;
+  const wcf = impacts.wcf && impacts.wcf.value;
+  const adpe = impacts.adpe && impacts.adpe.value;
   if (!energy || !gwp) throw new Error('EcoLogits API response missing impacts');
 
   const energyKwh = (energy.min + energy.max) / 2;
   const co2Kg = (gwp.min + gwp.max) / 2;
-  return { energyKwh, co2Kg, source: 'ecologits' };
+  const waterL = wcf ? (wcf.min + wcf.max) / 2 : 0;
+  const adpeKg = adpe ? (adpe.min + adpe.max) / 2 : 0;
+  return { energyKwh, co2Kg, waterL, adpeKg, source: 'ecologits' };
 }
 
 async function estimateImpact({ assistant, model, outputTokens }) {
@@ -99,7 +115,13 @@ async function estimateImpact({ assistant, model, outputTokens }) {
     const cached = cache.get(key);
     // Rescale cached per-token rate to this exact token count.
     const ratio = tokens / cached.tokens;
-    return { energyKwh: cached.energyKwh * ratio, co2Kg: cached.co2Kg * ratio, source: cached.source };
+    return {
+      energyKwh: cached.energyKwh * ratio,
+      co2Kg: cached.co2Kg * ratio,
+      waterL: cached.waterL * ratio,
+      adpeKg: cached.adpeKg * ratio,
+      source: cached.source,
+    };
   }
 
   try {

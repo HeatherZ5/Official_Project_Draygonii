@@ -62,6 +62,8 @@ async function ingestTurns(turns) {
     bucket.tokensOut += turn.completionTokens;
     bucket.energyKwh += impact.energyKwh;
     bucket.co2Kg += impact.co2Kg;
+    bucket.waterL += impact.waterL;
+    bucket.adpeKg += impact.adpeKg;
     if (impact.source === 'ecologits') {
       bucket.ecologitsCount += 1;
       ecologitsCount += 1;

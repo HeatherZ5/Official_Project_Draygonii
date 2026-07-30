@@ -41,6 +41,8 @@ function emptyAssistantBucket() {
     tokensOut: 0,
     energyKwh: 0,
     co2Kg: 0,
+    waterL: 0,
+    adpeKg: 0,
     ecologitsCount: 0,
     fallbackCount: 0,
   };

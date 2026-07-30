@@ -44,20 +44,24 @@ function getStatsForPeriod(period) {
       byAssistant[assistant].prompts += bucket.prompts;
       byAssistant[assistant].tokensIn += bucket.tokensIn;
       byAssistant[assistant].tokensOut += bucket.tokensOut;
-      byAssistant[assistant].energyKwh += bucket.energyKwh;
-      byAssistant[assistant].co2Kg += bucket.co2Kg;
+      byAssistant[assistant].energyKwh += bucket.energyKwh || 0;
+      byAssistant[assistant].co2Kg += bucket.co2Kg || 0;
+      byAssistant[assistant].waterL += bucket.waterL || 0;
+      byAssistant[assistant].adpeKg += bucket.adpeKg || 0;
       byAssistant[assistant].ecologitsCount += bucket.ecologitsCount;
       byAssistant[assistant].fallbackCount += bucket.fallbackCount;
     }
   }
 
-  const totals = { prompts: 0, tokensIn: 0, tokensOut: 0, energyKwh: 0, co2Kg: 0 };
+  const totals = { prompts: 0, tokensIn: 0, tokensOut: 0, energyKwh: 0, co2Kg: 0, waterL: 0, adpeKg: 0 };
   for (const bucket of Object.values(byAssistant)) {
     totals.prompts += bucket.prompts;
     totals.tokensIn += bucket.tokensIn;
     totals.tokensOut += bucket.tokensOut;
     totals.energyKwh += bucket.energyKwh;
     totals.co2Kg += bucket.co2Kg;
+    totals.waterL += bucket.waterL;
+    totals.adpeKg += bucket.adpeKg;
   }
 
   const hasAnyData = Object.keys(store.days).length > 0;
